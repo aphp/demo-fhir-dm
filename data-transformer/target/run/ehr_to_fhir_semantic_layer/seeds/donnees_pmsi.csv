@@ -1,0 +1,12 @@
+
+    
+    
+    truncate table "transform_layer"."dbt_dev_seeds"."donnees_pmsi";
+    -- dbt seed --
+    
+          insert into "transform_layer"."dbt_dev_seeds"."donnees_pmsi" (pmsi_id, patient_id, mode_sortie, age_admission, date_debut_sejour, date_fin_sejour, mode_entree, etablissement, service, unite_fonctionnelle, created_at, updated_at) values
+          (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
+      
+
+;
+  

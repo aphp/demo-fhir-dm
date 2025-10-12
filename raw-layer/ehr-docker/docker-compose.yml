@@ -1,0 +1,28 @@
+networks:
+  health_data_platform_network:
+    external: true
+
+services:
+  ehr_loader:
+    image: python:3.11-slim
+    container_name: ehr_loader
+    working_dir: /tmp            # so ehr_loader.log can be created
+    env_file:
+      - .env
+    environment:
+      PYTHONPATH: /workspace
+    networks:
+      - health_data_platform_network
+    volumes:
+      - ../..:/workspace:ro      # repo root (~/guid_imp → /workspace)
+    command:
+      [
+        "bash","-lc",
+        "apt-get update && apt-get install -y --no-install-recommends gcc libpq-dev &&
+         python -m pip install --upgrade pip &&
+         pip install --no-cache-dir -r /workspace/raw-layer/test/loader/requirements.txt &&
+         python -u /workspace/raw-layer/test/loader/load_test_patients.py
+           --host \"$PGHOST\" --port \"$PGPORT\"
+           --database \"$PGDATABASE\" --user \"$PGUSER\" --password \"$PGPASSWORD\"
+           --csv-dir \"/workspace/raw-layer/test/file\""
+      ]

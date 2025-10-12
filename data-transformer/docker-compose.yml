@@ -1,0 +1,16 @@
+services:
+  dbt:
+    image: ghcr.io/dbt-labs/dbt-postgres:1.7.13
+    container_name: ig_fhir_dm_dbt
+    working_dir: /workspace/data-transformer
+    env_file: [.env] # host/port/db/user/pass, etc.
+    environment:
+      DBT_PROFILES_DIR: /workspace/data-transformer
+    volumes:
+      - .:/workspace/data-transformer:rw
+    networks:
+      - health_data_platform_network
+
+networks:
+  health_data_platform_network:
+    external: true

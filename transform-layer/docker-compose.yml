@@ -1,0 +1,17 @@
+networks:
+  health_data_platform_network:
+    external: true
+
+services:
+  transform_sync:
+    image: postgres:16
+    container_name: transform_sync
+    networks: [health_data_platform_network]
+    env_file: [.env]
+    environment:
+      PGPASSWORD: ${ADMIN_PASSWORD}
+    volumes:
+      - ./sql:/sql:ro
+      - ./run_sync.sh:/run_sync.sh:ro
+    entrypoint: ["/bin/bash", "-lc"]
+    command: "/run_sync.sh"

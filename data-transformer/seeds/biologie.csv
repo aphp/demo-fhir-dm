@@ -1,0 +1,16 @@
+biologie_id,patient_id,code_loinc,libelle_test,type_examen,valeur,unite,valeur_texte,date_prelevement,statut_validation,borne_inf_normale,borne_sup_normale,laboratoire,created_at,updated_at
+1,1,2339-0,Glucose,Biochimie,8.2,mmol/L,,2025-08-22T07:30:00Z,VALIDE,3.9,5.5,Labo Central,2025-08-30T10:00:00Z,2025-08-30T10:00:00Z
+2,1,33747-0,HbA1c,Biochimie,8.5,%,,2025-08-22T07:30:00Z,VALIDE,4,6,Labo Central,2025-08-30T10:00:00Z,2025-08-30T10:00:00Z
+3,1,2160-0,Creatinine,Biochimie,110,umol/L,,2025-08-22T07:30:00Z,VALIDE,62,106,Labo Central,2025-08-30T10:00:00Z,2025-08-30T10:00:00Z
+4,2,2019-8,Dioxyde de carbone,Gazometrie,25,mmol/L,,2025-08-20T16:00:00Z,VALIDE,22,28,Labo Urgences,2025-08-30T11:00:00Z,2025-08-30T11:00:00Z
+5,2,33743-4,Troponine I,Biochimie,0.8,ng/mL,,2025-08-20T16:00:00Z,VALIDE,0,0.04,Labo Urgences,2025-08-30T11:00:00Z,2025-08-30T11:00:00Z
+6,3,1751-7,Albumine,Biochimie,28,g/L,,2025-08-25T12:00:00Z,VALIDE,35,50,Labo Urgences,2025-08-30T12:00:00Z,2025-08-30T12:00:00Z
+7,3,1920-8,Aspartate aminotransferase,Biochimie,95,UI/L,,2025-08-25T12:00:00Z,VALIDE,10,40,Labo Urgences,2025-08-30T12:00:00Z,2025-08-30T12:00:00Z
+8,5,719-5,Hemoglobine,Hematologie,85,g/L,,2025-08-22T09:00:00Z,VALIDE,120,150,Labo Onco,2025-08-30T14:00:00Z,2025-08-30T14:00:00Z
+9,5,6690-2,Leucocytes,Hematologie,3.2,G/L,,2025-08-22T09:00:00Z,VALIDE,4,10,Labo Onco,2025-08-30T14:00:00Z,2025-08-30T14:00:00Z
+10,6,19080-1,Hormone chorionique gonadotrope beta,Hormonologie,2500,mUI/mL,,2025-08-15T05:00:00Z,VALIDE,0,5,Labo Maternite,2025-08-30T15:00:00Z,2025-08-30T15:00:00Z
+11,7,2339-0,Glucose,Biochimie,5.8,mmol/L,,2025-08-18T15:00:00Z,VALIDE,3.9,5.5,Labo Central,2025-08-30T16:00:00Z,2025-08-30T16:00:00Z
+12,8,2951-2,Sodium,Biochimie,138,mmol/L,,2025-08-12T08:00:00Z,VALIDE,136,145,Labo Central,2025-08-30T17:00:00Z,2025-08-30T17:00:00Z
+13,9,6598-7,Proteine C-reactive,Biochimie,45,mg/L,,2025-08-10T21:00:00Z,VALIDE,0,3,Labo Urgences,2025-08-30T18:00:00Z,2025-08-30T18:00:00Z
+14,10,1751-7,Albumine,Biochimie,42,g/L,,2025-08-05T11:00:00Z,VALIDE,35,50,Labo Dermato,2025-08-30T19:00:00Z,2025-08-30T19:00:00Z
+15,11,2160-0,Creatinine,Biochimie,145,umol/L,,2025-08-02T10:00:00Z,VALIDE,62,106,Labo Geriatrie,2025-08-30T20:00:00Z,2025-08-30T20:00:00Z

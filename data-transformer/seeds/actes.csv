@@ -1,0 +1,14 @@
+acte_id,patient_id,pmsi_id,code_acte,libelle_acte,date_acte,executant,date_recueil,created_at,updated_at
+1,1,1,DEQP003,Electrocardiographie sur au moins 12 derivations,2025-08-22T06:50:41.581Z,,2025-08-22,2025-08-30T10:00:00Z,2025-08-30T10:00:00Z
+2,1,1,BGQP002,Examen du fond d'oeil par biomicroscopie avec verre de contact,2025-08-22T07:44:18.112Z,,2025-08-22,2025-08-30T10:00:00Z,2025-08-30T10:00:00Z
+3,3,3,YYYY001,Reanimation cardio-pulmonaire,2025-08-25T15:30:00.000Z,Equipe SAMU,2025-08-25,2025-08-30T12:00:00Z,2025-08-30T12:00:00Z
+4,5,4,YYYY152,Injection intraveineuse d'agent antineoplasique,2025-08-22T16:00:00Z,Dr. Oncologue,2025-08-22,2025-08-30T14:00:00Z,2025-08-30T14:00:00Z
+5,5,4,GELD004,Endoscopie digestive haute diagnostique,2025-08-21T10:30:00Z,Dr. Gastro-enterologue,2025-08-21,2025-08-30T14:00:00Z,2025-08-30T14:00:00Z
+6,6,5,JQGD001,Accouchement par voie vaginale,2025-08-15T04:20:00Z,Dr. Obstetricien,2025-08-15,2025-08-30T15:00:00Z,2025-08-30T15:00:00Z
+7,7,6,NBCA002,Osteosynthese de fracture pertrochantérienne par clou gamma,2025-08-18T14:00:00.000Z,Dr. Orthopediste,2025-08-18,2025-08-30T16:00:00Z,2025-08-30T16:00:00Z
+8,2,2,DEQP021,Catheterisme cardiaque diagnostique,2025-08-20T15:30:00Z,Dr. Cardiologue,2025-08-20,2025-08-30T11:00:00Z,2025-08-30T11:00:00Z
+9,2,2,DZQM003,Angioplastie coronaire par voie arterielle transcutanee,2025-08-20T16:45:00Z,Dr. Cardiologue interventionnel,2025-08-20,2025-08-30T11:00:00Z,2025-08-30T11:00:00Z
+10,8,7,ANMP009,Seance de psychotherapie,2025-08-12T14:00:00Z,Dr. Psychiatre,2025-08-12,2025-08-30T17:00:00Z,2025-08-30T17:00:00Z
+11,9,8,AHQJ010,Scanner cerebral sans injection de produit de contraste,2025-08-10T20:15:00Z,Dr. Radiologue,2025-08-10,2025-08-30T18:00:00Z,2025-08-30T18:00:00Z
+12,10,9,DEQP006,Biopsie percutanee de lesion superficielle de la peau,2025-08-05T10:00:00Z,Dr. Dermatologue,2025-08-05,2025-08-30T19:00:00Z,2025-08-30T19:00:00Z
+13,11,10,ANMP002,Evaluation geriatrique,2025-08-02T09:30:00Z,Dr. Geriatre,2025-08-02,2025-08-30T20:00:00Z,2025-08-30T20:00:00Z

@@ -1,0 +1,12 @@
+
+    
+    
+    truncate table "transform_layer"."dbt_dev_seeds"."prescription";
+    -- dbt seed --
+    
+          insert into "transform_layer"."dbt_dev_seeds"."prescription" (prescription_id, patient_id, prescripteur, denomination, code_atc, voie_administration, date_prescription, date_debut_prescription, date_fin_prescription, created_at, updated_at) values
+          (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s),(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
+      
+
+;
+  

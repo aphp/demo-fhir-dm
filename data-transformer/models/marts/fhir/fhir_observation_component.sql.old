@@ -1,0 +1,35 @@
+{{ config(materialized='table', schema=var('semantic_schema', 'fhir_semantic_layer')) }}
+
+with src as (
+  select
+      -- synthetic stable id (no native component ids in the source)
+      md5(
+        coalesce(fhir_observation_id::text,'') || '|' ||
+        coalesce(loinc_code,'')                || '|' ||
+        coalesce(lifestyle_value,'')
+      )                                        as id,
+
+      -- link back to the parent Observation
+      fhir_observation_id                      as observation_id,
+
+      -- component “code”
+      loinc_code                               as code,
+      loinc_display                            as code_text,
+
+      -- value (free text) and Quantity (not available here)
+      lifestyle_value                          as value_x,
+      null::numeric                            as value_quantity_value,
+      null::text                               as value_quantity_unit,
+
+      -- not available in current split model
+      null::text                               as data_absent_reason,
+      null::text                               as interpretations,
+      null::text                               as reference_ranges,
+      null::text                               as reference_ranges_value,
+
+      now()                                    as created_at,
+      now()                                    as updated_at
+  from {{ ref('int_lifestyle_observations_split') }}
+)
+
+select * from src
