@@ -35,7 +35,7 @@ services:
     image: postgres:16
     container_name: health_data_platform_db_postgres
     hostname: data-platform-db-postgres
-    
+
     # Configuration des variables d'environnement depuis .env
     env_file:
       - .env
@@ -62,7 +62,7 @@ services:
       - SEMANTIC_DB=${SEMANTIC_DB:-semantic_layer}
       - SEMANTIC_USER=${SEMANTIC_USER:-semantic_user}
       - SEMANTIC_PASSWORD=${SEMANTIC_PASSWORD:-semantic_user_123}
-      
+
       # Configuration locale UTF-8 (compatible avec tous les conteneurs)
       - LANG=C.UTF-8
       - LANGUAGE=C.UTF-8
@@ -73,32 +73,32 @@ services:
       - LC_MONETARY=C.UTF-8
       - LC_NUMERIC=C.UTF-8
       - LC_TIME=C.UTF-8
-      
+
       # Configuration PostgreSQL spécifique avec UTF-8
       - POSTGRES_INITDB_ARGS=--locale=C.UTF-8 --encoding=UTF8 --lc-collate=C.UTF-8 --lc-ctype=C.UTF-8
       - PGDATA=/var/lib/postgresql/data/pgdata
-      
+
       # Optimisations PostgreSQL pour environnement français
       - POSTGRES_HOST_AUTH_METHOD=md5
-    
+
     # Mapping des ports - 5433 sur l'hôte pour éviter les conflits
-    #ports:
-    #  - "${POSTGRES_PORT:-5433}:5432"
-    
+    ports:
+      - "${POSTGRES_PORT:-5433}:5432"
+
     # Volumes pour persistance et configuration
     volumes:
       # Données PostgreSQL persistantes
       - postgres_data:/var/lib/postgresql/data
-      
+
       # Scripts d'initialisation (exécutés dans l'ordre alphabétique)
       - ./init:/docker-entrypoint-initdb.d:ro
-      
+
       # Logs PostgreSQL - utilisation des logs standards Docker
       # - postgres_logs:/var/lib/postgresql/logs
-      
+
       # Configuration PostgreSQL personnalisée
       #- ./config/postgresql.conf:/usr/share/postgresql/postgresql.conf.sample:ro
-    
+
     # Commande personnalisée avec optimisations françaises
     command: >
       postgres
@@ -122,32 +122,36 @@ services:
       -c lc_numeric='C.UTF-8'
       -c lc_time='C.UTF-8'
       -c default_text_search_config='french'
-    
+
     # Vérification de santé PostgreSQL
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-postgres} -h localhost"]
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-postgres} -h localhost",
+        ]
       interval: 30s
       timeout: 10s
       retries: 5
       start_period: 60s
-    
+
     # Politique de redémarrage
     restart: unless-stopped
-    
+
     # Limites de ressources (ajustables selon l'environnement)
     deploy:
       resources:
         limits:
           memory: 2G
-          cpus: '1.0'
+          cpus: "1.0"
         reservations:
           memory: 512M
-          cpus: '0.25'
-    
+          cpus: "0.25"
+
     # Réseau
     networks:
       - health_data_platform_network
-    
+
     # Labels pour documentation et gestion
     labels:
       - "traefik.enable=false"
@@ -158,11 +162,11 @@ services:
       - "locale=fr_FR.UTF-8"
       - "encoding=UTF-8"
       - "collation=french"
-    
+
     # Configuration de sécurité
     security_opt:
       - no-new-privileges:true
-    
+
     # Variables d'environnement supplémentaires pour optimisation française
     tmpfs:
       - /tmp:size=1G,mode=1777
@@ -173,7 +177,7 @@ services:
     image: dpage/pgadmin4:latest
     container_name: health_data_platform_pgadmin
     hostname: data-platform-pgadmin
-    
+
     # Configuration pgAdmin
     environment:
       - PGADMIN_DEFAULT_EMAIL=${PGADMIN_EMAIL:-admin@ehr.local}
@@ -182,36 +186,36 @@ services:
       - PGADMIN_CONFIG_MASTER_PASSWORD_REQUIRED=False
       - PGADMIN_CONFIG_CHECK_EMAIL_DELIVERABILITY=False
       - PGADMIN_CONFIG_ALLOW_SPECIAL_EMAIL_DOMAINS=['local']
-    
+
     # Port pgAdmin
+    # ports:
+    #   - "127.0.0.1:9090:80"
     ports:
-      - "127.0.0.1:9090:80"
-    #ports:
-    #  - "${PGADMIN_PORT:-8080}:80"
-    
+      - "${PGADMIN_PORT:-9090}:80"
+
     # Volumes pour configuration pgAdmin
     #volumes:
     #  - ./config/servers.json:/pgadmin4/servers.json:ro
     #  - ./config/pgpass:/pgpass:ro
-    
+
     # Dépendance PostgreSQL
     depends_on:
       postgres:
         condition: service_healthy
-    
+
     # Réseau
     networks:
       - health_data_platform_network
-    
+
     # Politique de redémarrage
     restart: unless-stopped
-    
+
     # Labels
     labels:
       - "description=Interface d'administration pgAdmin pour PostgreSQL"
       - "environment=development"
       - "version=latest"
-    
+
     # Profil pour activation optionnelle
     profiles:
       - full
@@ -227,7 +231,7 @@ services:
       - .env
 
     environment:
-      SPRING_DATASOURCE_URL: "jdbc:postgresql://data-platform-db-postgres:5432/hapi"
+      SPRING_DATASOURCE_URL: "jdbc:postgresql://postgres:5432/hapi"
       SPRING_DATASOURCE_USERNAME: ${HAPI_USER:-hapi_user}
       SPRING_DATASOURCE_PASSWORD: ${HAPI_PASSWORD:-hapi_user_123}
       SPRING_DATASOURCE_DRIVERCLASSNAME: "org.postgresql.Driver"
@@ -239,34 +243,34 @@ services:
       HAPI_FHIR_BINARY_STORAGE_ENABLED: "true"
       HAPI_FHIR_REUSE_CACHED_SEARCH_RESULTS_MILLIS: "5000"
       HAPI_FHIR_RETAIN_CACHED_SEARCHES_MINS: "5"
-      HAPI_FHIR_BULK_EXPORT_MAXIMUM_BINARY_SIZE: "104857600"  # 100 MB
-      HAPI_FHIR_BULK_EXPORT_RETENTION_PERIOD: "86400000"  # 24 heures
+      HAPI_FHIR_BULK_EXPORT_MAXIMUM_BINARY_SIZE: "104857600" # 100 MB
+      HAPI_FHIR_BULK_EXPORT_RETENTION_PERIOD: "86400000" # 24 heures
       HAPI_FHIR_BULK_EXPORT_MAXIMUM_RESOURCE_PER_FILE: "1000"
-    #ports:
-    #  - "${HAPI_PORT:-8080}:8080"
+    ports:
+      - "${HAPI_PORT:-8080}:8080"
     healthcheck:
-     # test: ["CMD", "curl", "-f", "http://localhost:8080/fhir/metadata"]
-      test: ["CMD", "curl", "-f", "http://localhost:8080/metadata"]
+      # test: ["CMD", "curl", "-f", "http://localhost:8080/fhir/metadata"]
+      test: ["CMD", "curl", "-f", "http://localhost:8080/fhir/metadata"]
       interval: 20s
       timeout: 10s
       retries: 20
-      start_period: 180s
-    
+      start_period: 240s
+
     # Dépendance PostgreSQL
     depends_on:
       postgres:
         condition: service_healthy
-    
+
     # Réseau
     networks:
       - health_data_platform_network
-    
+
     # Labels
     labels:
       - "description=API FHIR"
       - "environment=development"
       - "version=latest"
-    
+
     # Profil pour activation optionnelle
     profiles:
       - full
@@ -286,11 +290,11 @@ services:
     #  MINIO_SERVER_URL: https://minio-labnum.aphp.fr
     #  MINIO_BROWSER_REDIRECT_URL: https://minio-labnum.aphp.fr
     command: server /data --address ":9000" --console-address ":9001"
-    #ports:
-    #  - "${MINIO_API_PORT:-9000}:9000"
-    #  - "9000:9000"
-    #  - "${MINIO_CSL_PORT:-9001}:9001"
-    
+    ports:
+      - "${MINIO_API_PORT:-9000}:9000" # S3 API  → http://localhost:9000
+      # - "9000:9000"
+      - "${MINIO_CSL_PORT:-9001}:9001" # Console → http://localhost:9001
+
     #command: server /data --console-address ":9001"
     volumes:
       - minio-data:/data
@@ -303,18 +307,17 @@ services:
     # Réseau
     networks:
       - health_data_platform_network
-   # extra_hosts:
-   #   - "minio-labnum.aphp.fr:172.26.0.1"
+    # extra_hosts:
+    #   - "minio-labnum.aphp.fr:172.26.0.1"
     # Labels
     labels:
       - "description=MINIO S3"
       - "environment=development"
       - "version=latest"
-    
+
     # Profil pour activation optionnelle
     profiles:
       - full
-
 
 # Configuration par défaut
 x-logging: &default-logging

@@ -16,7 +16,7 @@ PGUSER = os.getenv("POSTGRES_USER", "postgres")
 PGPASSWORD = os.getenv("POSTGRES_PASSWORD", "postgres_123")
 PGDATABASE = os.getenv("SEMANTIC_DB", "semantic_layer")   # we export from semantic_layer
 
-MINIO_ENDPOINT = os.getenv("MINIO_ENDPOINT", "http://172.26.0.3:9000")  # internal
+MINIO_ENDPOINT = os.getenv("MINIO_ENDPOINT", "http://data-platform-minio-s3:9000")  # internal
 MINIO_ACCESS_KEY = os.getenv("MINIO_USER", "minioadmin")
 MINIO_SECRET_KEY = os.getenv("MINIO_PASSWORD", "minioadmin123")
 S3_BUCKET = os.getenv("S3_BUCKET", "mimic-fhir-demo")

@@ -1,0 +1,3 @@
+# enforce LF in containers
+*.sh  text eol=lf
+*.sql text eol=lf

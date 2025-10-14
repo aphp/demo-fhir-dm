@@ -1,7 +1,9 @@
 
     
     
-    truncate table "transform_layer"."dbt_dev_seeds"."style_vie";
+    
+    create table "transform_layer"."dbt_dev_seeds"."style_vie" (style_vie_id bigint,patient_id bigint,consommation_tabac text,consommation_alcool text,consommation_autres_drogues text,activite_physique text,date_recueil date,created_at timestamp without time zone,updated_at timestamp without time zone)
+  ;
     -- dbt seed --
     
           insert into "transform_layer"."dbt_dev_seeds"."style_vie" (style_vie_id, patient_id, consommation_tabac, consommation_alcool, consommation_autres_drogues, activite_physique, date_recueil, created_at, updated_at) values

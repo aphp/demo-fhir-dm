@@ -1,7 +1,9 @@
 
     
     
-    truncate table "transform_layer"."dbt_dev_seeds"."dossier_soins";
+    
+    create table "transform_layer"."dbt_dev_seeds"."dossier_soins" (soin_id bigint,patient_id bigint,code_loinc varchar(20),libelle_test text,valeur decimal(15,6),unite text,valeur_code integer,valeur_texte integer,date_mesure date,unite_soins text,professionnel text,created_at timestamp without time zone,updated_at timestamp without time zone)
+  ;
     -- dbt seed --
     
           insert into "transform_layer"."dbt_dev_seeds"."dossier_soins" (soin_id, patient_id, code_loinc, libelle_test, valeur, unite, valeur_code, valeur_texte, date_mesure, unite_soins, professionnel, created_at, updated_at) values

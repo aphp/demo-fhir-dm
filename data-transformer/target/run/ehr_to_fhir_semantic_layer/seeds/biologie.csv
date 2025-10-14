@@ -1,7 +1,9 @@
 
     
     
-    truncate table "transform_layer"."dbt_dev_seeds"."biologie";
+    
+    create table "transform_layer"."dbt_dev_seeds"."biologie" (biologie_id bigint,patient_id bigint,code_loinc varchar(20),libelle_test text,type_examen text,valeur decimal(15,6),unite text,valeur_texte integer,date_prelevement timestamp with time zone,statut_validation text,borne_inf_normale decimal(15,6),borne_sup_normale decimal(15,6),laboratoire text,created_at timestamp without time zone,updated_at timestamp without time zone)
+  ;
     -- dbt seed --
     
           insert into "transform_layer"."dbt_dev_seeds"."biologie" (biologie_id, patient_id, code_loinc, libelle_test, type_examen, valeur, unite, valeur_texte, date_prelevement, statut_validation, borne_inf_normale, borne_sup_normale, laboratoire, created_at, updated_at) values

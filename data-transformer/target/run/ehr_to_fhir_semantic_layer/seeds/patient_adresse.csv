@@ -1,7 +1,9 @@
 
     
     
-    truncate table "transform_layer"."dbt_dev_seeds"."patient_adresse";
+    
+    create table "transform_layer"."dbt_dev_seeds"."patient_adresse" (patient_adresse_id bigint,patient_id bigint,latitude decimal(10,7),longitude decimal(10,7),code_iris varchar(20),libelle_iris varchar(200),code_geographique_residence varchar(10),libelle_geographique_residence varchar(100),date_recueil date,created_at timestamp without time zone,updated_at timestamp without time zone)
+  ;
     -- dbt seed --
     
           insert into "transform_layer"."dbt_dev_seeds"."patient_adresse" (patient_adresse_id, patient_id, latitude, longitude, code_iris, libelle_iris, code_geographique_residence, libelle_geographique_residence, date_recueil, created_at, updated_at) values

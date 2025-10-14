@@ -1,7 +1,9 @@
 
     
     
-    truncate table "transform_layer"."dbt_dev_seeds"."patient";
+    
+    create table "transform_layer"."dbt_dev_seeds"."patient" (patient_id bigint,nom text,prenom text,nir varchar(15),ins varchar(15),date_naissance date,sexe text,date_deces date,source_deces text,rang_gemellaire integer,created_at timestamp without time zone,updated_at timestamp without time zone)
+  ;
     -- dbt seed --
     
           insert into "transform_layer"."dbt_dev_seeds"."patient" (patient_id, nom, prenom, nir, ins, date_naissance, sexe, date_deces, source_deces, rang_gemellaire, created_at, updated_at) values

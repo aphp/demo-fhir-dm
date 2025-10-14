@@ -1,7 +1,9 @@
 
     
     
-    truncate table "transform_layer"."dbt_dev_seeds"."donnees_pmsi";
+    
+    create table "transform_layer"."dbt_dev_seeds"."donnees_pmsi" (pmsi_id bigint,patient_id bigint,mode_sortie text,age_admission integer,date_debut_sejour date,date_fin_sejour date,mode_entree text,etablissement text,service text,unite_fonctionnelle text,created_at timestamp without time zone,updated_at timestamp without time zone)
+  ;
     -- dbt seed --
     
           insert into "transform_layer"."dbt_dev_seeds"."donnees_pmsi" (pmsi_id, patient_id, mode_sortie, age_admission, date_debut_sejour, date_fin_sejour, mode_entree, etablissement, service, unite_fonctionnelle, created_at, updated_at) values

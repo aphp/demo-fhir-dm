@@ -1,7 +1,9 @@
 
     
     
-    truncate table "transform_layer"."dbt_dev_seeds"."prescription";
+    
+    create table "transform_layer"."dbt_dev_seeds"."prescription" (prescription_id bigint,patient_id bigint,prescripteur text,denomination text,code_atc varchar(20),voie_administration integer,date_prescription date,date_debut_prescription date,date_fin_prescription date,created_at timestamp without time zone,updated_at timestamp without time zone)
+  ;
     -- dbt seed --
     
           insert into "transform_layer"."dbt_dev_seeds"."prescription" (prescription_id, patient_id, prescripteur, denomination, code_atc, voie_administration, date_prescription, date_debut_prescription, date_fin_prescription, created_at, updated_at) values

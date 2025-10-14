@@ -1,7 +1,9 @@
 
     
     
-    truncate table "transform_layer"."dbt_dev_seeds"."actes";
+    
+    create table "transform_layer"."dbt_dev_seeds"."actes" (acte_id bigint,patient_id bigint,pmsi_id bigint,code_acte varchar(20),libelle_acte text,date_acte timestamp,executant text,date_recueil date,created_at timestamp without time zone,updated_at timestamp without time zone)
+  ;
     -- dbt seed --
     
           insert into "transform_layer"."dbt_dev_seeds"."actes" (acte_id, patient_id, pmsi_id, code_acte, libelle_acte, date_acte, executant, date_recueil, created_at, updated_at) values

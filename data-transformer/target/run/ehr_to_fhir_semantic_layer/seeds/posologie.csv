@@ -1,7 +1,9 @@
 
     
     
-    truncate table "transform_layer"."dbt_dev_seeds"."posologie";
+    
+    create table "transform_layer"."dbt_dev_seeds"."posologie" (posologie_id bigint,prescription_id bigint,nombre_prises_par_jour integer,quantite decimal(10,3),unite_quantite text,date_heure_debut timestamp,date_heure_fin timestamp,created_at timestamp without time zone,updated_at timestamp without time zone)
+  ;
     -- dbt seed --
     
           insert into "transform_layer"."dbt_dev_seeds"."posologie" (posologie_id, prescription_id, nombre_prises_par_jour, quantite, unite_quantite, date_heure_debut, date_heure_fin, created_at, updated_at) values
