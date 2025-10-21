@@ -19,7 +19,7 @@ def parse_any_dt(s: str) -> str:
     """
     s = s.strip()
     # fix common bad shapes produced by earlier scripts
-    s = s.replace(" ", "T")  # ensure 'T' separator
+    s = s.replace(" ", "T")  # ensure 'T' separato
     if s.endswith("+00"):
         s = s + ":00"
     # Try several common layouts
@@ -107,7 +107,7 @@ def to_fhir_patient(src: Dict[str, Any]) -> Dict[str, Any]:
         # Keep allowed keys for HumanName
         dst["name"] = [{k: n[k] for k in n.keys() & {"use", "text", "family", "given", "prefix", "suffix", "period"}} for n in names]
 
-    # gender
+    # gende
     if src.get("gender"):
         dst["gender"] = src["gender"]
 
